@@ -72,7 +72,8 @@ mkdir -p "$ROOT/out"
 need() { command -v "$1" >/dev/null 2>&1 || { echo "missing $1 -> $2" >&2; exit 1; }; }
 need gmake "brew install make"
 need ldid "brew install ldid"
-need dpkg-deb "brew install dpkg"
+# Only FLEX comes as a .deb; without it nothing here packs or unpacks one.
+if [ "$WITH_FLEX" = 1 ]; then need dpkg-deb "brew install dpkg"; fi
 need cyan "uv tool install 'cyan @ git+https://github.com/asdfzxcvbn/pyzule-rw'"
 { ls -d "$THEOS"/sdks/iPhoneOS*.sdk "$(xcode-select -p 2>/dev/null)"/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS*.sdk 2>/dev/null || true; } \
   | grep -qE 'iPhoneOS(2[6-9]|[3-9][0-9])\.' \

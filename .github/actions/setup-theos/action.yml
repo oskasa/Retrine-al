@@ -43,7 +43,33 @@ runs:
       env:
         HOMEBREW_NO_AUTO_UPDATE: "1"
         HOMEBREW_NO_INSTALL_CLEANUP: "1"
-      run: brew install make dpkg ldid ccache ${{ inputs.brew }}
+      run: |
+        if [ "$RUNNER_ARCH" != X64 ]; then
+          brew install make dpkg ldid ccache ${{ inputs.brew }}
+          exit 0
+        fi
+        # Homebrew no longer has bottles for Intel: dpkg, ldid and ccache would be compiled from source with
+        # LLVM and Rust under them, which takes hours. Their own releases stand in, and dpkg, which the IPA
+        # build does not use, is left out.
+        export HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
+        brew install make
+        for formula in ${{ inputs.brew }}; do
+          brew list --formula "$formula" >/dev/null 2>&1 || brew install "$formula"
+        done
+        tools="$RUNNER_TEMP/tools"
+        mkdir -p "$tools"
+        get() {
+          curl -fsSL --retry 5 --retry-all-errors -o "$2" "https://github.com/$1"
+          echo "$3  $2" | shasum -a 256 -c -
+        }
+        get ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_macosx_x86_64 "$tools/ldid" \
+          d15baf446b7908b202210f3d852e8ba794c6fba4d7f83fe55f9db89b2a2ff9f6
+        get ccache/ccache/releases/download/v4.14.4/ccache-4.14.4-darwin.tar.gz "$RUNNER_TEMP/ccache.tgz" \
+          de1429cbcd37d761c5b01153aa99f6f7df7b9a6796d0bd6661bea72782954c72
+        tar -xzf "$RUNNER_TEMP/ccache.tgz" -C "$tools" --strip-components 1
+        chmod +x "$tools/ldid" "$tools/ccache"
+        echo "$tools" >> "$GITHUB_PATH"
+        "$tools/ccache" --version
 
     # Theos takes its compiler from TARGET_CC/TARGET_CXX when they are set. Its modules flags need
     # ccache's depend mode. The dSYM Theos makes after linking is never shipped, so it is skipped.
