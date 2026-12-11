@@ -340,6 +340,13 @@
 "settings.artist.cut_out_play.footer" = "The triangle is cut out of the button.";
 "settings.artist.cut_out_play.title" = "Cut-out Play";
 "settings.artist.header.header" = "Header";
+"settings.artist.hidden_releases.empty" = "No hidden releases";
+"settings.artist.hidden_releases.footer" = "Touch and hold a release on an artist’s page or its Show all list to hide it there. Swipe one here to show it again.";
+"settings.artist.hidden_releases.hide.action" = "Hide release";
+"settings.artist.hidden_releases.hide.message" = "Only on this artist’s page and its Show all list. Bring it back in Screens › Artists › Hidden releases.";
+"settings.artist.hidden_releases.note" = "Touch and hold a release on an artist’s page to hide it from that artist’s page and Show all list. Spotify itself is not changed.";
+"settings.artist.hidden_releases.show" = "Show";
+"settings.artist.hidden_releases.title" = "Hidden releases";
 "settings.artist.hide.about.title" = "About";
 "settings.artist.hide.appears_on.title" = "Appears on";
 "settings.artist.hide.countdown.subtitle" = "The pre-save of an upcoming release";
@@ -402,6 +409,7 @@
 "settings.artist.play.header" = "Play";
 "settings.artist.preview.a11y" = "Preview of an artist";
 "settings.artist.preview.logos" = "Artist logos";
+"settings.artist.releases.header" = "Releases";
 "settings.artist.share_in_header.title" = "Share button in the header";
 "settings.artist.spotify_own.header" = "Spotify's own";
 "settings.artist.tabs.header" = "Tabs";
@@ -1469,6 +1477,11 @@
 "settings.lyrics.hold.card.line" = "Share as card";
 "settings.lyrics.hold.copy" = "Copy";
 "settings.lyrics.hold.copy.line" = "Copy line";
+"settings.lyrics.hold.edit" = "Edit";
+"settings.lyrics.hold.edit.line" = "Edit line";
+"settings.lyrics.hold.edit.message" = "Changes how this line shows here, for this song only. The lyrics and their files stay as they came.";
+"settings.lyrics.hold.edit.restore" = "Restore Original";
+"settings.lyrics.hold.edit.title" = "Edit Line";
 "settings.lyrics.hold.meaning" = "Meaning";
 "settings.lyrics.hold.share" = "Share";
 "settings.lyrics.hold.share.line" = "Share line";
@@ -2760,6 +2773,24 @@
 "settings.pixie.ui.unknown_error" = "unknown error";
 "settings.pixie.ui.waiting" = "Waiting";
 
+"settings.plan_label.color.title" = "Label color";
+"settings.plan_label.custom.footer" = "Leave text or color set to Default to keep Spotify's original value.";
+"settings.plan_label.custom.header" = "Custom appearance";
+"settings.plan_label.display.header" = "Display";
+"settings.plan_label.intro" = "Changes only how your plan name appears in Account settings. Does not change your actual Spotify subscription or features. Applies immediately.";
+"settings.plan_label.mode.custom" = "Custom";
+"settings.plan_label.mode.default" = "Default";
+"settings.plan_label.mode.hidden" = "Hidden";
+"settings.plan_label.mode.title" = "Mode";
+"settings.plan_label.reset_color.title" = "Reset color to default";
+"settings.plan_label.subtitle" = "Customize or hide the plan name in Account settings";
+"settings.plan_label.text.alert.message" = "Enter custom text for the plan label, or leave blank to keep Spotify's original text.";
+"settings.plan_label.text.alert.title" = "Label text";
+"settings.plan_label.text.placeholder" = "e.g. Spotify Premium";
+"settings.plan_label.text.title" = "Label text";
+"settings.plan_label.title" = "Plan label";
+"settings.plan_label.value.default" = "Default";
+
 "settings.playback.data" = "Data & prefetch";
 "settings.playback.local" = "Local audio & lossless";
 "settings.playback.rules" = "Playback";
@@ -3118,6 +3149,7 @@
 "settings.search.none" = "No Results";
 "settings.search.pip.keywords" = "PiP floating lyrics video";
 "settings.search.placeholder" = "Search";
+"settings.search.plan_label.keywords" = "your plan spotify free premium badge label account text color colour hide";
 "settings.search.playback.keywords" = "sleep timer blocked artists songs lossless import load ahead prefetch";
 "settings.search.player.keywords" = "now playing shuffle repeat gestures queue";
 "settings.search.playlists.keywords" = "playlist page album cover";

@@ -77,6 +77,9 @@ HARNESSES = [
     {"name": "Artist logo editor", "dir": "artist", "theos": True, "weight": 10, "simulator": True,
      "builders": ["harness/artist/build.sh"],
      "run": "python3 harness/artist/title-check.py --logos"},
+    {"name": "Artist hidden releases", "dir": "artist", "theos": True, "weight": 10, "simulator": True,
+     "builders": ["harness/artist/build.sh"],
+     "run": "python3 harness/artist/hidden-releases-check.py"},
     {"name": "Header decoder suspension", "dir": "album", "theos": True, "weight": 19, "simulator": True,
      "builders": ["harness/album/build.sh", "harness/artist/build.sh"],
      "run": "bash harness/album/motion-visibility.sh"},
@@ -293,6 +296,8 @@ HARNESSES = [
      "run": "sh harness/update/offline-check.sh"},
     {"name": "Visualizer", "dir": "visualiser",
      "run": "sh harness/visualiser/build.sh && harness/visualiser/build/spectrum"},
+    {"name": "Plan label", "dir": "plan-label", "theos": True,
+     "run": "bash harness/plan-label/check.sh"},
 ]
 
 SOURCE_SUFFIXES = {".m", ".mm", ".h", ".x", ".inc", ".c", ".cc", ".cpp"}
